@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1728">
+<title>بلغني | بلاغك يصنع فرقًا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="#home"><span class="brand-mark">ب</span><span>بلّغني<span class="brand-dot">.</span></span></a>
+<nav class="nav-links"><a href="#home">الرئيسية</a><a href="#report">إرسال بلاغ</a><a href="#tracking">متابعة البلاغات</a></nav>
+<a class="header-cta" href="#report">+ بلّغ عن مشكلة</a><button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+</header>
+<main>
+<section class="hero section-wrap" id="home">
+<div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> معًا لشارع أنظف وأكثر أمانًا</div>
+<h1>شوفت مشكلة؟<br><span>بلّغني.</span> وإحنا نتابعها</h1>
+<p class="hero-text">صوّر المشكلة، حدّد مكانها، وابعث بلاغك. ساعدنا نلفت الانتباه للمشكلات اللي بتأثر على سلامة ونظافة مجتمعنا.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#report">ابدأ بلاغ جديد <span>←</span></a><a class="btn btn-ghost" href="#tracking">تابع البلاغات</a></div>
+<div class="hero-proof"><div class="proof-icon">✓</div><div><strong>كل بلاغ مهم</strong><small>تابع حالة البلاغ من مكان واحد</small></div></div></div>
+<div class="hero-visual"><div class="visual-glow"></div><div class="map-card"><div class="map-top"><span class="live-dot"></span> خريطة البلاغات <span class="map-label">عرض توضيحي</span></div><div class="map-art"><div class="road road-one"></div><div class="road road-two"></div><div class="road road-three"></div><div class="park park-one"></div><div class="park park-two"></div><span class="map-pin pin-a">!</span><span class="map-pin pin-b">!</span><span class="map-pin pin-c">✓</span><div class="map-caption"><span class="caption-icon">⌖</span><div><strong>بلاغ قريب منك</strong><small>ساهم في تحسين المكان</small></div></div></div></div><div class="floating-card floating-top"><span class="float-icon green">✓</span><div><strong>متابعة سهلة</strong><small>اعرف آخر تحديث</small></div></div><div class="floating-card floating-bottom"><span class="float-icon orange">↗</span><div><strong>صوتك مسموع</strong><small>شارك في تحسين المكان</small></div></div></div>
+</section>
+<section class="stats section-wrap"><div class="stat"><span class="stat-icon">▧</span><div><strong id="totalStat">٠</strong><small>بلاغات على هذا الجهاز</small></div></div><div class="stat"><span class="stat-icon orange-text">◷</span><div><strong id="pendingStat">٠</strong><small>بلاغات قيد المتابعة</small></div></div><div class="stat"><span class="stat-icon green-text">✓</span><div><strong id="resolvedStat">٠</strong><small>بلاغات تم حلها</small></div></div><div class="stat-note">الأرقام حسب البلاغات المحفوظة محليًا على جهازك.</div></section>
+<section class="report-section section-wrap" id="report"><div class="section-heading"><div><span class="eyebrow">خلّيك جزء من الحل</span><h2>إرسال بلاغ جديد</h2><p>املأ البيانات التالية لمساعدة المسؤول على فهم المشكلة.</p></div><div class="step-badge"><span>01</span> تفاصيل البلاغ</div></div>
+<div class="form-layout"><form id="reportForm" class="report-form">
+<div class="form-section-title"><span class="number">1</span><div><strong>إيه المشكلة؟</strong><small>اختار التصنيف واكتب وصفًا واضحًا</small></div></div>
+<label for="category">نوع البلاغ <span class="required">*</span></label><select id="category" required><option value="">اختار نوع المشكلة</option><option>قمامة وتراكم مخلفات</option><option>تسريب مياه أو صرف</option><option>كهرباء أو أسلاك مكشوفة</option><option>حفرة أو تلف بالطريق</option><option>إنارة شارع معطلة</option><option>مشكلة أخرى</option></select>
+<label for="description">وصف المشكلة <span class="required">*</span></label><textarea id="description" rows="4" maxlength="600" required placeholder="اكتب تفاصيل المشكلة..."></textarea><div class="char-count"><span id="charCount">0</span>/600 حرف</div>
+<div class="form-divider"></div><div class="form-section-title"><span class="number">2</span><div><strong>مكان المشكلة</strong><small>اكتب العنوان أو اختار نقطة على الخريطة</small></div></div>
+<label for="address">العنوان أو أقرب علامة مميزة <span class="required">*</span></label><input id="address" type="text" required maxlength="180" placeholder="الشارع، المنطقة، المدينة">
+<div class="location-actions"><button type="button" class="btn btn-outline btn-small" id="useLocation">⌖ تحديد موقعي الحالي</button><span id="locationStatus" class="location-status">أو اضغط على الخريطة لاختيار المكان</span></div><div id="reportMap" class="report-map"></div><p class="map-hint">اضغط على الخريطة لتحديد مكان البلاغ. قد يطلب المتصفح إذن الموقع.</p><input type="hidden" id="latitude"><input type="hidden" id="longitude">
+<div class="form-divider"></div><div class="form-section-title"><span class="number">3</span><div><strong>صورة توضح المشكلة</strong><small>اختياري، لكنها تساعد في فهم البلاغ</small></div></div>
+<label class="upload-box" for="photo"><input id="photo" type="file" accept="image/*"><span class="upload-icon">↑</span><strong>اضغط لرفع صورة</strong><small>PNG أو JPG أو WEBP — حتى 5 ميجابايت</small><span class="upload-button">اختيار صورة</span></label>
+<div id="imagePreviewWrap" class="image-preview-wrap hidden"><img id="imagePreview" alt="معاينة صورة البلاغ"><div class="preview-info"><strong id="imageName"></strong><small>الصورة جاهزة للإرفاق</small></div><button type="button" id="removePhoto" class="remove-photo">×</button></div>
+<label class="checkbox-row"><input id="confirmAccuracy" type="checkbox" required><span>أؤكد أن التفاصيل صحيحة وأن الصورة، إن وجدت، مرتبطة بالبلاغ.</span></label><button class="btn btn-primary submit-btn" type="submit">إرسال البلاغ <span>←</span></button><p class="privacy-note">🔒 نسخة تجريبية: البلاغات محفوظة في هذا المتصفح فقط ولا تُرسل لجهة حكومية.</p>
+</form><aside class="form-aside"><div class="aside-card aside-tip"><span class="aside-symbol">✦</span><h3>خلّي بلاغك مفيد</h3><ul><li>صوّر المشكلة من مكان آمن.</li><li>اكتب عنوانًا واضحًا وتفاصيل مختصرة.</li><li>تجنب تصوير بيانات شخصية أو وجوه دون داعٍ.</li></ul></div><div class="aside-card aside-warning"><span class="warning-icon">!</span><div><strong>في حالة الخطر الفوري</strong><p>تواصل مع خدمات الطوارئ المختصة بدل الاعتماد على الموقع.</p></div></div><div class="aside-card aside-progress"><h3>بعد إرسال البلاغ</h3><div class="mini-step"><span>1</span><div><strong>تسجيل البلاغ</strong><small>تحصل على رقم متابعة</small></div></div><div class="mini-step"><span>2</span><div><strong>مراجعة التفاصيل</strong><small>في النسخة الفعلية يراجعها مسؤول</small></div></div><div class="mini-step"><span>3</span><div><strong>تحديث الحالة</strong><small>تابع التغييرات من قسم المتابعة</small></div></div></div></aside></div></section>
+<section class="tracking-section" id="tracking"><div class="section-wrap"><div class="section-heading tracking-heading"><div><span class="eyebrow">كل شيء واضح</span><h2>متابعة البلاغات</h2><p>استعرض البلاغات التي أُنشئت على هذا الجهاز.</p></div><div class="tracking-tools"><input id="searchReports" type="search" placeholder="ابحث برقم البلاغ أو العنوان..."><select id="statusFilter"><option value="all">كل الحالات</option><option>قيد المراجعة</option><option>تم تحويله</option><option>جارٍ الحل</option><option>تم الحل</option></select></div></div><div id="reportsList" class="reports-grid"></div><div id="emptyState" class="empty-state"><div class="empty-icon">▤</div><h3>لسه مفيش بلاغات</h3><p>ابدأ بإرسال أول بلاغ، وهيظهر هنا علشان تقدر تتابعه.</p><a href="#report" class="btn btn-primary">إرسال أول بلاغ</a></div><p class="demo-notice">هذه نسخة واجهة تجريبية. الحالات تُدار محليًا ولا تعكس استجابة جهة رسمية فعلية.</p></div></section>
+</main>
+<footer class="footer"><div class="section-wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark">ب</span><span>بلّغني<span class="brand-dot">.</span></span></a><p>خطوة صغيرة منك ممكن تعمل فرق كبير في مجتمعك.</p><span>© <span id="year"></span> بلغني — نموذج تجريبي</span></div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div><dialog id="reportDialog" class="report-dialog"><button class="dialog-close" id="closeDialog">×</button><div class="success-mark">✓</div><span class="eyebrow">تم تسجيل البلاغ محليًا</span><h2>شكرًا لمشاركتك!</h2><p>رقم المتابعة الخاص بك:</p><strong id="newReportId" class="new-report-id"></strong><p class="dialog-note">احتفظ بالرقم للرجوع إلى البلاغ. البيانات محفوظة على هذا الجهاز فقط.</p><button id="goTracking" class="btn btn-primary">عرض البلاغ <span>←</span></button></dialog>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="js/app.js"></script>
+</body></html>
